@@ -28,7 +28,7 @@
       <div class="tb-field"><dt>Email</dt><dd><a href="mailto:vallabhrajekhandagale@gmail.com">vallabhrajekhandagale@gmail.com</a></dd></div>
       <div class="tb-field"><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/vallabh-khandagale-154023208" target="_blank" rel="noopener">vallabh-khandagale</a></dd></div>
     </dl>
-    <a class="resume-button" href="Vallabh-Khandagale-Resume.pdf.pdf" download>Download latest resume (PDF)</a>
+    <a class="resume-button" href="Vallabh-Khandagale-Resume.pdf" download>Download latest resume (PDF)</a>
   </div>
 </header>
 
@@ -386,6 +386,26 @@ My skills include CATIA V5, SOLIDWORKS, Creo, AutoCAD, 3DEXPERIENCE, ANSYS struc
     </div>
   </div>
 </footer>
+
+<script>
+  const resumeAlertUrl = 'https://script.google.com/macros/s/AKfycbw7jmzgoq1A0YgAx1ltNYGTPi11RNPzIOdreTGkBk9ZWkxA8aALVAEs0BsFXgm6pUX-/exec';
+  const resumeButton = document.querySelector('.resume-button');
+
+  if (resumeAlertUrl && resumeButton) {
+    resumeButton.addEventListener('click', () => {
+      fetch(resumeAlertUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        keepalive: true,
+        body: new URLSearchParams({ action: 'resume-download' }),
+      }).catch(() => {
+        // The PDF download still works if the alert service is unreachable.
+      });
+    });
+  }
+</script>
 
 </body>
 </html>
